@@ -1,0 +1,99 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Quick Debug Run",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"tools/quick_debug.py",
+				"--frames", "20",
+				"--sleep", "0.15",
+				"--set-rois",
+				"--debug-snapshots"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Color Sampler",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"tools/color_sampler.py",
+				"--window-title", "Velador - Donikk",
+				"--radius", "4"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start GUI",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"run.py"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Quick Debug (Tuned)",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"tools/quick_debug.py",
+				"--frames", "30",
+				"--sleep", "0.12",
+				"--set-rois",
+				"--monster-strength", "75",
+				"--tile-strength", "55",
+				"--radius", "120",
+				"--monster-step", "1",
+				"--monster-min-area", "10",
+				"--debug-snapshots"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Quick Debug (Pick Colors, Skip HP)",
+			"type": "shell",
+			"command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+			"args": [
+				"tools/quick_debug.py",
+				"--interactive-pick",
+				"--skip-hp",
+				"--frames", "24",
+				"--sleep", "0.14",
+				"--monster-step", "1",
+				"--monster-strength", "70",
+				"--tile-strength", "60",
+				"--radius", "120",
+				"--debug-snapshots"
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

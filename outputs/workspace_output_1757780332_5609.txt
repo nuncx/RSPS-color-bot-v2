@@ -1,0 +1,3 @@
+Xlib.xauth: warning, no xauthority details available
+Xlib.xauth: warning, no xauthority details available
+[Hotkeys] Geen keyboard/pynput beschikbaar; F7/F8 uitgeschakeld

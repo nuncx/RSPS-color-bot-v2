@@ -1,0 +1,1 @@
+{"header": {"window_bbox": {"left": 690, "top": 264, "width": 809, "height": 534}, "radius": 4}}

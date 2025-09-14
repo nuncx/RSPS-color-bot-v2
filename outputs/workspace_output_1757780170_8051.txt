@@ -1,0 +1,14 @@
+total 84
+drwxr-xr-x 3 root root  4096 Sep 13 16:16 .
+drwxr-xr-x 1 root root   137 Sep 13 16:15 ..
+-rw-r--r-- 1 root root 11124 Sep 13 16:15 bot.py
+-rw-r--r-- 1 root root  2095 Sep 13 16:15 capture.py
+-rw-r--r-- 1 root root  3657 Sep 13 16:15 colors.py
+-rw-r--r-- 1 root root  2259 Sep 13 16:15 config.py
+-rw-r--r-- 1 root root  5156 Sep 13 16:15 detector.py
+-rw-r--r-- 1 root root 32623 Sep 13 16:15 gui.py
+-rw-r--r-- 1 root root     0 Sep 13 16:15 init.py
+-rw-r--r-- 1 root root   176 Sep 13 16:15 main.py
+drwxr-xr-x 2 root root    58 Sep 13 16:16 outputs
+-rw-r--r-- 1 root root  4638 Sep 13 16:15 overlay.py
+-rw-r--r-- 1 root root    59 Sep 13 16:15 requirements.txt

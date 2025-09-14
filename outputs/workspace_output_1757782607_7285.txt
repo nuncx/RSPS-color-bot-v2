@@ -1,0 +1,100 @@
+import os
+import json
+import time
+import tkinter as tk
+from tkinter import ttk, colorchooser, messagebox, simpledialog
+from typing import Optional, List
+from PIL import Image, ImageTk
+import cv2
+from datetime import datetime
+
+from .config import BotConfig, ROI, ColorSpec
+from .bot import VeladorBot
+from .overlay import OverlayWindow
+
+
+class BotGUI:
+    def __init__(self, root):
+        self.root = root
+        self.cfg = BotConfig()
+        self.bot = VeladorBot(self.cfg)
+        self.overlay_win: Optional[OverlayWindow] = None
+
+        # Profiles dir
+        self.profiles_dir = os.path.join(os.getcwd(), "profiles")
+        os.makedirs(self.profiles_dir, exist_ok=True)
+
+        # Window setup
+        self.root.title("Velador ColorBot")
+        self.root.geometry("1000x700")
+        self.root.configure(bg="#2b2b2b")
+
+        # State
+        self._status_after_id = None
+
+        self.build_ui()
+        self.schedule_status_refresh()
+
+        # Hotkeys
+        self.root.bind("<F7>", lambda e: self.on_stop())
+        self.root.bind("<F8>", lambda e: self.on_toggle_pause())
+
+    def build_ui(self):
+        # Main frame
+        main_frame = ttk.Frame(self.root)
+        main_frame.pack(fill="both", expand=True, padx=10, pady=10)
+
+        # Window title section
+        title_frame = ttk.LabelFrame(main_frame, text="Window Settings")
+        title_frame.pack(fill="x", pady=(0, 10))
+
+        ttk.Label(title_frame, text="Window Title:").pack(side="left", padx=5)
+        self.title_var = tk.StringVar(value=self.cfg.window_title)
+        ttk.Entry(title_frame, textvariable=self.title_var, width=40).pack(side="left", padx=5)
+        ttk.Button(title_frame, text="Focus Window", command=self.on_focus).pack(side="left", padx=5)
+
+        # Two column layout
+        columns_frame = ttk.Frame(main_frame)
+        columns_frame.pack(fill="both", expand=True)
+
+        left_frame = ttk.Frame(columns_frame)
+        left_frame.pack(side="left", fill="both", expand=True, padx=(0, 5))
+
+        right_frame = ttk.Frame(columns_frame)
+        right_frame.pack(side="right", fill="both", expand=True, padx=(5, 0))
+
+        # Colors section
+        colors_frame = ttk.LabelFrame(left_frame, text="Colors")
+        colors_frame.pack(fill="x", pady=(0, 10))
+
+        # Tile color
+        tile_frame = ttk.Frame(colors_frame)
+        tile_frame.pack(fill="x", padx=5, pady=5)
+        ttk.Label(tile_frame, text="Tile Color:").pack(side="left")
+        ttk.Button(tile_frame, text="Pick Color", command=self.pick_tile_color).pack(side="left", padx=5)
+        ttk.Button(tile_frame, text="Screenshot", command=lambda: self.open_screenshot_picker("tile")).pack(side="left", padx=5)
+        self.tile_preview = tk.Label(tile_frame, width=10, height=2, bg=self.rgb_to_hex(self.cfg.tile_color.rgb))
+        self.tile_preview.pack(side="left", padx=5)
+
+        # Monster colors
+        monster_frame = ttk.Frame(colors_frame)
+        monster_frame.pack(fill="x", padx=5, pady=5)
+        ttk.Label(monster_frame, text="Monster Colors:").pack(anchor="w")
+        
+        listbox_frame = ttk.Frame(monster_frame)
+        listbox_frame.pack(fill="x", pady=5)
+        
+        self.monster_listbox = tk.Listbox(listbox_frame, height=4, selectmode="extended")
+        self.monster_listbox.pack(side="left", fill="both", expand=True)
+        
+        monster_buttons = ttk.Frame(listbox_frame)
+        monster_buttons.pack(side="right", padx=(5, 0))
+        ttk.Button(monster_buttons, text="Add Screenshot", command=lambda: self.open_screenshot_picker("monster")).pack(fill="x", pady=2)
+        ttk.Button(monster_buttons, text="Add Color", command=self.add_monster_color).pack(fill="x", pady=2)
+        ttk.Button(monster_buttons, text="Remove", command=self.remove_monster_color).pack(fill="x", pady=2)
+
+        self.refresh_monster_listbox()
+
+        # Detection settings
+        detection_frame = ttk.LabelFrame(left_frame, text="Detection Settings")
+        detection_frame.pack(fill="x", pady=(0, 10))

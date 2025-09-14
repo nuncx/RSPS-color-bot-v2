@@ -1,0 +1,100 @@
+        # Update tolerances for all colors
+        rgb_tol = self.rgb_tol_var.get()
+        hue_tol = self.hue_tol_var.get()
+        sv_tol = self.sv_tol_var.get()
+        
+        self.cfg.tile_color.tol_rgb = rgb_tol
+        self.cfg.tile_color.tol_h = hue_tol
+        self.cfg.tile_color.tol_s = sv_tol
+        self.cfg.tile_color.tol_v = sv_tol
+        
+        for color in self.cfg.monster_colors:
+            color.tol_rgb = rgb_tol
+            color.tol_h = hue_tol
+            color.tol_s = sv_tol
+            color.tol_v = sv_tol
+        
+        self.cfg.hpbar_color.tol_rgb = rgb_tol
+        self.cfg.hpbar_color.tol_h = hue_tol
+        self.cfg.hpbar_color.tol_s = sv_tol
+        self.cfg.hpbar_color.tol_v = sv_tol
+        
+        # Other settings
+        self.cfg.search_step = self.step_var.get()
+        self.cfg.around_tile_radius = self.radius_var.get()
+        self.cfg.scan_interval = self.interval_var.get()
+        self.cfg.use_roi_only = self.use_roi_var.get()
+        self.cfg.use_search_roi_only = self.use_search_roi_var.get()
+        self.cfg.hpbar_detect_enabled = self.hp_detect_var.get()
+        self.cfg.debug_overlay = self.debug_var.get()
+
+    def on_focus(self):
+        self.sync_config()
+        success = self.bot.cap.focus_window(self.cfg.window_title)
+        if success:
+            self.log("Window focused successfully")
+        else:
+            self.log("Failed to focus window")
+
+    def on_start(self):
+        self.sync_config()
+        try:
+            self.bot.start()
+            self.log("Bot started")
+        except Exception as e:
+            self.log(f"Error starting bot: {e}")
+            messagebox.showerror("Start Error", f"Failed to start bot: {e}")
+
+    def on_stop(self):
+        try:
+            self.bot.stop()
+            self.log("Bot stopped")
+        except Exception as e:
+            self.log(f"Error stopping bot: {e}")
+
+    def on_toggle_pause(self):
+        try:
+            self.bot.toggle_pause()
+            if hasattr(self.bot, '_paused') and self.bot._paused.is_set():
+                self.log("Bot paused")
+                self.status_var.set("Bot paused")
+            else:
+                self.log("Bot resumed")
+                self.status_var.set("Bot resumed")
+        except Exception as e:
+            self.log(f"Error toggling pause: {e}")
+
+    def log(self, message):
+        timestamp = datetime.now().strftime("%H:%M:%S")
+        full_message = f"[{timestamp}] {message}"
+        self.log_text.insert(tk.END, full_message + "\n")
+        self.log_text.see(tk.END)
+        print(full_message)
+
+    def update_status(self):
+        try:
+            # Check for running status
+            is_running = False
+            if hasattr(self.bot, '_running'):
+                is_running = self.bot._running.is_set()
+            elif hasattr(self.bot, '_thread'):
+                is_running = self.bot._thread and self.bot._thread.is_alive()
+            
+            # Check for paused status
+            is_paused = False
+            if hasattr(self.bot, '_paused'):
+                is_paused = self.bot._paused.is_set()
+            
+            # Set status
+            if is_running and is_paused:
+                self.status_var.set("Bot Paused")
+            elif is_running:
+                self.status_var.set("Bot Running")
+            else:
+                self.status_var.set("Bot Stopped")
+        except Exception as e:
+            self.status_var.set("Status Unknown")
+
+    def schedule_status_refresh(self):
+        self.update_status()
+        self._status_after_id = self.root.after(500, self.schedule_status_refresh)

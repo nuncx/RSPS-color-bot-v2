@@ -1,0 +1,2 @@
+75:    break_every_s: float = 180.0     # 0 = uit
+76:    break_duration_s: float = 4.0

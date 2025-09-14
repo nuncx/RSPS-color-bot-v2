@@ -1,0 +1,41 @@
+{
+  "window_title": "Velador - Donikk",
+  "tile_color": {
+    "rgb": [
+      104,
+      7,
+      95
+    ],
+    "tol_rgb": 30,
+    "tol_h": 15,
+    "tol_s": 70,
+    "tol_v": 70
+  },
+  "monster_colors": [
+    {
+      "rgb": [
+        218,
+        84,
+        58
+      ],
+      "tol_rgb": 30,
+      "tol_h": 15,
+      "tol_s": 70,
+      "tol_v": 70
+    },
+    {
+      "rgb": [
+        104,
+        202,
+        229
+      ],
+      "tol_rgb": 30,
+      "tol_h": 15,
+      "tol_s": 70,
+      "tol_v": 70
+    }
+  ],
+  "search_step": 1,
+  "around_tile_radius": 140,
+  "scan_interval": 0.2
+}

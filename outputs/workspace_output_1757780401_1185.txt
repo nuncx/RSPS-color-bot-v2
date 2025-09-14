@@ -1,0 +1,9 @@
+Hit:1 http://deb.debian.org/debian bookworm InRelease
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [48.0 kB]
+Hit:4 https://deb.nodesource.com/node_20.x nodistro InRelease
+Get:5 https://cli.github.com/packages stable InRelease [3917 B]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [278 kB]
+Get:7 https://cli.github.com/packages stable/main amd64 Packages [346 B]
+Fetched 385 kB in 1s (425 kB/s)
+Reading package lists...

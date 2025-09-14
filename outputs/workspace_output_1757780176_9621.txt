@@ -1,0 +1,61 @@
+from typing import Optional, Dict, List
+import time
+import numpy as np
+import mss
+
+try:
+    import pygetwindow as gw
+except ImportError:
+    gw = None
+
+
+class Capture:
+    def __init__(self):
+        self._window_bbox: Optional[Dict] = None
+
+    def list_windows(self) -> List[str]:
+        if gw is None:
+            return []
+        return [w.title for w in gw.getAllWindows() if w.title]
+
+    def focus_window(self, title_substr: str, retries: int = 5, sleep_s: float = 0.3, exact: bool = False) -> bool:
+        if gw is None:
+            return False
+        ok = False
+        for _ in range(retries):
+            wins = gw.getAllWindows()
+            if exact:
+                candidates = [w for w in wins if w.title == title_substr]
+            else:
+                candidates = [w for w in wins if title_substr.lower() in w.title.lower()]
+            candidates.sort(key=lambda w: (w.isMinimized, -w.width * w.height))
+            for w in candidates:
+                try:
+                    if w.isMinimized:
+                        w.restore()
+                        time.sleep(sleep_s)
+                    w.activate()
+                    time.sleep(sleep_s)
+                    self._window_bbox = {"left": w.left, "top": w.top, "width": w.width, "height": w.height}
+                    ok = True
+                    break
+                except Exception:
+                    continue
+            if ok:
+                break
+            time.sleep(sleep_s)
+        return ok
+
+    def get_window_bbox(self) -> Dict:
+        # fallback naar primair scherm als niet gefocust
+        with mss.mss() as sct:
+            if self._window_bbox is not None:
+                return self._window_bbox
+            mon = sct.monitors[1]
+            return {"left": mon["left"], "top": mon["top"], "width": mon["width"], "height": mon["height"]}
+
+    def capture(self, bbox: Dict):
+        # MSS per call (threadsafe)
+        with mss.mss() as sct:
+            img = sct.grab(bbox)
+        return np.array(img)[:, :, :3]  # BGR

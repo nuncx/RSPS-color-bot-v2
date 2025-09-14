@@ -1,0 +1,103 @@
+{
+  "window_title": "Velador - Donikk",
+  "tile_color": {
+    "rgb": [
+      104,
+      7,
+      95
+    ],
+    "tol_rgb": 20,
+    "tol_h": 8,
+    "tol_s": 40,
+    "tol_v": 40
+  },
+  "monster_colors": [
+    {
+      "rgb": [
+        44,
+        40,
+        43
+      ],
+      "tol_rgb": 4,
+      "tol_h": 1,
+      "tol_s": 9,
+      "tol_v": 9
+    },
+    {
+      "rgb": [
+        205,
+        94,
+        54
+      ],
+      "tol_rgb": 4,
+      "tol_h": 1,
+      "tol_s": 9,
+      "tol_v": 9
+    },
+    {
+      "rgb": [
+        67,
+        214,
+        220
+      ],
+      "tol_rgb": 4,
+      "tol_h": 1,
+      "tol_s": 9,
+      "tol_v": 9
+    },
+    {
+      "rgb": [
+        82,
+        194,
+        225
+      ],
+      "tol_rgb": 4,
+      "tol_h": 1,
+      "tol_s": 9,
+      "tol_v": 9
+    }
+  ],
+  "search_step": 3,
+  "around_tile_radius": 200,
+  "scan_interval": 1.0,
+  "monster_scan_step": 1,
+  "detect_tiles": true,
+  "detect_monsters": true,
+  "tile_min_area": 30,
+  "monster_min_area": 20,
+  "search_roi": {
+    "left": 491,
+    "top": 269,
+    "width": 523,
+    "height": 337
+  },
+  "hpbar_detect_enabled": true,
+  "hpbar_color": {
+    "rgb": [
+      179,
+      36,
+      0
+    ],
+    "tol_rgb": 15,
+    "tol_h": 6,
+    "tol_s": 30,
+    "tol_v": 30
+  },
+  "hpbar_roi": {
+    "left": 498,
+    "top": 296,
+    "width": 130,
+    "height": 39
+  },
+  "debug_overlay": false,
+  "overlay_mode": "tile",
+  "enable_monster_full_fallback": false,
+  "debug_save_snapshots": true,
+  "post_combat_delay_min_s": 4.0,
+  "post_combat_delay_max_s": 4.0,
+  "humanize_on": false,
+  "break_every_s": 180.0,
+  "break_duration_s": 4.0,
+  "max_runtime_s": 0.0,
+  "use_precise_mode": true
+}

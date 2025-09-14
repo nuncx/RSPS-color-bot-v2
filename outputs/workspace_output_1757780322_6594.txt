@@ -1,0 +1,14 @@
+Xlib.xauth: warning, no xauthority details available
+Xlib.xauth: warning, no xauthority details available
+Traceback (most recent call last):
+  File "/workspace/run.py", line 2, in <module>
+    from colorbot.gui import BotGUI
+  File "/workspace/colorbot/gui.py", line 12, in <module>
+    from .bot import VeladorBot
+  File "/workspace/colorbot/bot.py", line 9, in <module>
+    from .capture import Capture
+  File "/workspace/colorbot/capture.py", line 7, in <module>
+    import pygetwindow as gw
+  File "/usr/local/lib/python3.11/site-packages/pygetwindow/__init__.py", line 347, in <module>
+    raise NotImplementedError(
+NotImplementedError: PyGetWindow currently does not support Linux. If you have Xlib knowledge, please contribute! https://github.com/asweigart/pygetwindow

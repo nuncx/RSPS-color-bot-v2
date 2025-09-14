@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/Xlib/xauth.py", line 43, in __init__
+    raw = open(filename, 'rb').read()
+          ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/.Xauthority'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/run.py", line 2, in <module>
+    from colorbot.gui import BotGUI
+  File "/workspace/colorbot/gui.py", line 12, in <module>
+    from .bot import VeladorBot
+  File "/workspace/colorbot/bot.py", line 6, in <module>
+    import pyautogui
+  File "/usr/local/lib/python3.11/site-packages/pyautogui/__init__.py", line 246, in <module>
+    import mouseinfo
+  File "/usr/local/lib/python3.11/site-packages/mouseinfo/__init__.py", line 223, in <module>
+    _display = Display(os.environ['DISPLAY'])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/Xlib/display.py", line 80, in __init__
+    self.display = _BaseDisplay(display)
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/Xlib/display.py", line 62, in __init__
+    display.Display.__init__(*(self, ) + args, **keys)
+  File "/usr/local/lib/python3.11/site-packages/Xlib/protocol/display.py", line 60, in __init__
+    auth_name, auth_data = connect.get_auth(self.socket,
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/Xlib/support/connect.py", line 91, in get_auth
+    return mod.get_auth(sock, dname, host, dno)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/Xlib/support/unix_connect.py", line 103, in new_get_auth
+    au = xauth.Xauthority()
+         ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/Xlib/xauth.py", line 45, in __init__
+    raise error.XauthError('~/.Xauthority: %s' % err)
+Xlib.error.XauthError: ~/.Xauthority: [Errno 2] No such file or directory: '/root/.Xauthority'

@@ -1,0 +1,2 @@
+{"header": {"window_bbox": {"left": 690, "top": 263, "width": 809, "height": 534}, "radius": 4}}
+{"ts": 1757808036616, "abs_xy": [1143, 281], "rel_xy": [453, 18], "window_bbox": {"left": 690, "top": 263, "width": 809, "height": 534}, "mean_rgb": [30, 30, 30], "median_rgb": [30, 30, 30], "min_rgb": [30, 30, 30], "max_rgb": [30, 30, 30], "bbox": [449, 14, 9, 9]}
